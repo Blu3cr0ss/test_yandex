@@ -1,4 +1,0 @@
-`./gradlew test`
-
-Тесты PublicResourcesTest.change_settings и TrashResourcesTest.restore фейлят, так и должно быть.
-В комментариях написано почему, фиксите апи)
