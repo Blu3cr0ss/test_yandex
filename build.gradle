@@ -1,0 +1,30 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.4.0'
+}
+
+group = 'idk.bluecross'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.1'
+
+    testImplementation 'org.springframework:spring-test:7.0.8'
+    testImplementation 'org.springframework:spring-webflux:7.0.8'
+
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.22.1'
+//    testImplementation 'com.jayway.jsonpath:json-path:3.0.0'
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+test {
+    outputs.upToDateWhen { false }
+    useJUnitPlatform()
+}
