@@ -1,9 +1,11 @@
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
 
+@ExtendWith(PermanentFilesExtension::class, CleanupExtension::class)
 class DiskTest {
     @Test
-    fun metadata_bad_auth() {
+    fun `Получение метадаты с плохой авторизацией`() {
         client
             .get()
             .uri("/disk")
@@ -19,7 +21,7 @@ class DiskTest {
     }
 
     @Test
-    fun metadata_bad_method() {
+    fun `Получение метадаты с неправильным методом`() {
         client.post()
             .uri("/disk")
             .exchange()
@@ -31,14 +33,14 @@ class DiskTest {
     }
 
     @Test
-    fun metadata() {
+    fun `Получение метадаты`() {
         client.get()
             .uri("/disk")
             .exchangeSuccessfully()
     }
 
     @Test
-    fun metadata_with_fields() {
+    fun `Получение метадаты с выбранными полями`() {
         val expectedFields = listOf("total_space", "used_space")
         client.get().uri {
             it.path("/disk")

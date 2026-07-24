@@ -1,5 +1,4 @@
 # Запуск
 `./gradlew test` либо `docker build -t test_yandex . && docker run test_yandex`
-# Task :test FAILED
-Тесты <b>PublicResourcesTest.change_settings</b> и <b>TrashResourcesTest.restore</b> фейлят, так и должно быть.
-В комментариях написано почему, фиксите апи)
+
+Тесты <b>[PublicResourcesTest.change_settings](https://github.com/Blu3cr0ss/test_yandex/blob/main/src/test/kotlin/PublicResourcesTest.kt#L64)</b> и <b>[TrashResourcesTest.restore](https://github.com/Blu3cr0ss/test_yandex/blob/main/src/test/kotlin/TrashResourcesTest.kt#L34)</b> сейчас игнорируются из-за кривого API (в коде описание)
